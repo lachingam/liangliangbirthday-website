@@ -60,6 +60,23 @@ h1{
 </style>
 </head>
 <body>
+<!-- 引入 Canvas Confetti 库 -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+    // 监听页面加载完成事件
+    window.onload = function() {
+        // 稍微延迟 500 毫秒触发，让页面先渲染出来，体验更好
+        setTimeout(function() {
+            // 调用 confetti 函数，并设置一些参数让效果更丰富
+            confetti({
+                particleCount: 150, // 彩带数量
+                spread: 70,         // 散开角度
+                origin: { y: 0.6 }, // 发射位置（从屏幕偏下方发射）
+                colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'] // 自定义颜色
+            });
+        }, 500);
+    };
+</script>
 <h1>加大码小朋友生日快乐！</h1>
 <img src="03f08875380572feed7b495e0b279659.jpg" alt="生日图片" style="max-width: 100%; border-radius: 10px;">
 <div class="card 1">
