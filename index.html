@@ -72,8 +72,55 @@ h1{
             });
         }, 500);
     };
-</script>
 <h1>加大码小朋友生日快乐！</h1>
+</script>
+<!-- 背景音乐：loop 循环，preload 预加载，不自动播放 -->
+<audio id="bgm" src="birthday.mp3" loop preload="auto"></audio>
+<button id="startBtn" class="start-btn">🎂 点击开启惊喜</button>
+  .start-btn{
+  display:block;
+  margin:24px auto 40px;
+  padding:14px 36px;
+  font-size:18px;
+  font-weight:bold;
+  color:#fff;
+  background:linear-gradient(90deg,#ff4655,#ff9f1c);
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,70,85,.4);
+  transition:.25s;
+}
+.start-btn:hover{ transform:scale(1.05); }
+  <script>
+const bgm = document.getElementById('bgm');
+const startBtn = document.getElementById('startBtn');
+
+// 烟花：左右两侧连发，持续 1.5 秒
+function fireworks() {
+  const end = Date.now() + 1500;
+  (function frame() {
+    confetti({ particleCount: 6, angle: 60,  spread: 60, origin: { x: 0, y: 0.7 }, colors: ['#ff4655','#ffdd00','#00ff88','#00ccff','#bb66ff'] });
+    confetti({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors: ['#ff4655','#ffdd00','#00ff88','#00ccff','#bb66ff'] });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
+startBtn.addEventListener('click', () => {
+  // 音乐：只在第一次（没在播放时）打开并淡入，之后保持循环
+  if (bgm.paused) {
+    bgm.volume = 0;
+    bgm.play().catch(e => console.log('音频加载失败：', e));
+    let vol = 0;
+    const fade = setInterval(() => {
+      vol += 0.05;
+      if (vol >= 0.8) { vol = 0.8; clearInterval(fade); }
+      bgm.volume = vol;
+    }, 100);
+  }
+  // 每次点击都重新放一轮烟花
+  fireworks();
+});
 <img src="03f08875380572feed7b495e0b279659.jpg" alt="生日图片" style="max-width: 100%; border-radius: 10px;">
 <div class="card 1">
   <div class="tag">TO谢旭亮：</div>
