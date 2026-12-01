@@ -6,10 +6,10 @@
 <title>加大码小朋友生日快乐</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, sans-serif;}
-body{
-  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
-  color:#5a2a4a;
-  padding:30px 16px;
+body {
+  background: linear-gradient(160deg, #fbeee0 0%, #f6dcc6 100%);
+  color: #3a2f2a;
+  min-height: 100vh;
 }
 h1{
   text-align:center;
@@ -19,27 +19,23 @@ h1{
   color:transparent;
   margin-bottom:40px;
 }
-.card{
-  background:#1b1c28;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:20px;
-  position:relative;
-  overflow:hidden;
+.card {
+  background: #262230;
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(90, 60, 50, .18);
 }
 /* 卡片顶部彩条，每个技能不一样颜色 */
-.card.precision{border-top:4px solid #e63946;}
-.card.flash{border-top:4px solid #2ec4b6;}
-.card.heal{border-top:4px solid #80ed99;}
-.card.ult{border-top:4px solid #9d4edd;}
-.card.smoke{border-top:4px solid #f15bb5;}
-.card.dash{border-top:4px solid #ff9f1c;}
-.tag{
-  display:inline-block;
-  padding:4px 10px;
-  border-radius:8px;
-  font-weight:bold;
-  margin-bottom:12px;
+.card-title, .card .tag {
+  color: #f2a0a8;   /* 标题标签：柔暖粉 */
+}
+.card .content {
+  color: #ece2db;   /* 正文：暖浅白 */
+  line-height: 1.8;
+}
+.card .agent {
+  color: #b9a8a0;   /* 落款：暖灰 */
 }
 .precision .tag{background:#441820;color:#ff7777;}
 .flash .tag{background:#0f3b38;color:#38e0c8;}
