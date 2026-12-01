@@ -72,8 +72,8 @@ h1{
             });
         }, 500);
     };
-<h1>加大码小朋友生日快乐！</h1>
-</script>
+
+
 <!-- 背景音乐：loop 循环，preload 预加载，不自动播放 -->
 <audio id="bgm" src="卓依婷 - 生日快乐.kgg" loop preload="auto"></audio>
 <button id="startBtn" class="start-btn">🎂 点击开启惊喜</button>
@@ -92,8 +92,7 @@ h1{
   transition:.25s;
 }
 .start-btn:hover{ transform:scale(1.05); }
-  <script>
-const bgm = document.getElementById('bgm');
+  const bgm = document.getElementById('bgm');
 const startBtn = document.getElementById('startBtn');
 
 // 烟花：左右两侧连发，持续 1.5 秒
@@ -121,6 +120,8 @@ startBtn.addEventListener('click', () => {
   // 每次点击都重新放一轮烟花
   fireworks();
 });
+  </script>
+<h1>加大码小朋友生日快乐！</h1>
 <img src="03f08875380572feed7b495e0b279659.jpg" alt="生日图片" style="max-width: 100%; border-radius: 10px;">
 <div class="card 1">
   <div class="tag">TO谢旭亮：</div>
